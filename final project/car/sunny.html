@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="car.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunny Journey</title>
+  <link rel="stylesheet" href="car.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sue+Ellen+Francisco&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="car.css">
+</head>
+
+<body class="sunny">
+  <a href="../index.html" class="back-arrow" aria-label="Go back">←</a>
+
+
+<div class="journal">
+  <div class="speech-bubble">
+    <h1 id="typingText" class="typing-text"></h1>
+  </div>
+
+  <button class="reply-button" onclick="openJournal()">Reply</button>
+</div>
+
+
+<script src="car.js"></script>
+<div class="journal-popup" id="journalPopup">
+  <div class="popup-content">
+    <button class="close-button" onclick="closeJournal()">×</button>
+
+  
+
+    <label for="entryDate">Date</label>
+    <input type="date" id="entryDate">
+
+    <label for="entryText">Yap</label>
+    <textarea
+      id="entryText"
+      placeholder="Say whatever you want here..."
+    ></textarea>
+
+    <label class="upload-button">
+      Add pictures
+      <input
+        type="file"
+        id="pictureInput"
+        accept="image/*"
+        multiple
+        onchange="previewPictures(event)"
+      >
+    </label>
+
+    <div id="picturePreview" class="picture-preview"></div>
+    <button class="done-button" onclick="saveJournal()">Save entry</button>
+
+  </div>
+</div>
+</body>
+
+</html>

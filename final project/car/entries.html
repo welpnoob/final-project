@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archives
+  </title>
+  <link rel="stylesheet" href="car.css">
+</head>
+
+<body class="entries-page">
+  <a href="../index.html" class="back-arrow" aria-label="Go back">‹</a>
+
+  <main class="entries-container">
+    <h1>Conversations</h1>
+    <div id="entries"></div>
+  </main>
+<div class="journal-popup" id="editPopup">
+  <div class="popup-content">
+    <button
+  type="button"
+  class="close-button"
+  onclick="closeEdit()"
+  aria-label="Close"
+>
+  ×
+</button>
+
+    <h2>Edit conversation</h2>
+
+    <label for="editDate">Date</label>
+    <input type="date" id="editDate">
+
+    <label for="editPickup">Pickup location</label>
+<input type="text" id="editPickup">
+
+<label for="editDestination">Destination</label>
+<input type="text" id="editDestination">
+
+<label for="editWeather">Weather</label>
+<select id="editWeather">
+  <option value="Sunny">Sunny</option>
+  <option value="Rainy">Rainy</option>
+  <option value="Cloudy">Cloudy</option>
+</select>
+
+    <label for="editText">Write</label>
+    <textarea id="editText"></textarea>
+
+    <label class="upload-button">
+      Add pictures
+      <input
+        type="file"
+        accept="image/*"
+        multiple
+        onchange="addEditedPictures(event)"
+      >
+    </label>
+
+    <div id="editPicturePreview" class="picture-preview"></div>
+
+    <button class="done-button" onclick="saveEditedEntry()">
+      Save changes
+    </button>
+  </div>
+</div>
+
+<div
+  class="picture-lightbox"
+  id="pictureLightbox"
+  onclick="closeLightboxFromBackground(event)"
+>
+  <button
+    type="button"
+    class="lightbox-close"
+    onclick="closeLightbox()"
+  >
+    ×
+  </button>
+
+  <button
+    type="button"
+    class="lightbox-arrow lightbox-previous"
+    onclick="previousPicture()"
+  >
+    ‹
+  </button>
+
+  <img id="lightboxImage" alt="Enlarged journal picture">
+
+  <button
+    type="button"
+    class="lightbox-arrow lightbox-next"
+    onclick="nextPicture()"
+  >
+    ›
+  </button>
+
+  <p id="lightboxCounter"></p>
+</div>
+
+  <script>
+  const entries =
+    JSON.parse(localStorage.getItem("journalEntries")) || [];
+
+  const container = document.getElementById("entries");
+
+  let editingIndex = null;
+  let editedPictures = [];
+
+  let lightboxPictures = [];
+let lightboxIndex = 0;
+
+function openLightbox(pictures, startingIndex) {
+  lightboxPictures = pictures;
+  lightboxIndex = startingIndex;
+
+  showLightboxPicture();
+
+  document
+    .getElementById("pictureLightbox")
+    .classList.add("show");
+}
+
+function showLightboxPicture() {
+  document.getElementById("lightboxImage").src =
+    lightboxPictures[lightboxIndex];
+
+  document.getElementById("lightboxCounter").textContent =
+    (lightboxIndex + 1) + " / " + lightboxPictures.length;
+}
+
+function previousPicture() {
+  lightboxIndex =
+    (lightboxIndex - 1 + lightboxPictures.length) %
+    lightboxPictures.length;
+
+  showLightboxPicture();
+}
+
+function nextPicture() {
+  lightboxIndex =
+    (lightboxIndex + 1) % lightboxPictures.length;
+
+  showLightboxPicture();
+}
+
+function closeLightbox() {
+  document
+    .getElementById("pictureLightbox")
+    .classList.remove("show");
+}
+
+function closeLightboxFromBackground(event) {
+  if (event.target.id === "pictureLightbox") {
+    closeLightbox();
+  }
+}
+
+  if (entries.length === 0) {
+    container.innerHTML = "<p>No journal entries yet.</p>";
+  }
+
+  entries.forEach(function (entry, index) {
+    const card = document.createElement("article");
+    card.className = "entry-card";
+
+    // Three-dot menu
+    const menuContainer = document.createElement("div");
+    menuContainer.className = "entry-menu-container";
+
+    const menuButton = document.createElement("button");
+    menuButton.type = "button";
+    menuButton.className = "three-dots";
+    menuButton.textContent = "⋮";
+    menuButton.setAttribute("aria-label", "Conversation options");
+
+    const menu = document.createElement("div");
+    menu.className = "entry-menu";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "Edit";
+
+    editButton.onclick = function () {
+      menu.classList.remove("show");
+      openEdit(index);
+    };
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "delete-option";
+
+    deleteButton.onclick = function () {
+      menu.classList.remove("show");
+      deleteEntry(index);
+    };
+
+    menuButton.onclick = function (event) {
+      event.stopPropagation();
+
+      document
+        .querySelectorAll(".entry-menu.show")
+        .forEach(function (openMenu) {
+          if (openMenu !== menu) {
+            openMenu.classList.remove("show");
+          }
+        });
+
+      menu.classList.toggle("show");
+    };
+
+    menuContainer.appendChild(menuButton);
+    menu.appendChild(editButton);
+    menu.appendChild(deleteButton);
+    menuContainer.appendChild(menu);
+
+    // Entry details
+    const date = document.createElement("h2");
+    date.textContent = entry.date || "No date";
+
+    const journey = document.createElement("p");
+    journey.className = "entry-journey";
+    journey.textContent =
+      "From " + (entry.pickup || "Not provided") +
+      " to " + (entry.destination || "Not provided") +
+      " • Weather: " + (entry.weather || "Not provided");
+
+    const text = document.createElement("p");
+    text.textContent = entry.text || "";
+
+    const pictures = document.createElement("div");
+    pictures.className = "entry-pictures";
+
+    (entry.pictures || []).forEach(function (picture, pictureIndex) {
+  const image = document.createElement("img");
+  image.src = picture;
+  image.alt = "Journal picture";
+  image.className = "clickable-picture";
+
+  image.onclick = function () {
+    openLightbox(entry.pictures, pictureIndex);
+  };
+
+  pictures.appendChild(image);
+});
+
+    card.appendChild(menuContainer);
+    card.appendChild(date);
+    card.appendChild(journey);
+    card.appendChild(text);
+    card.appendChild(pictures);
+
+    container.appendChild(card);
+  });
+
+  function openEdit(index) {
+    editingIndex = index;
+
+    document.getElementById("editDate").value =
+      entries[index].date || "";
+
+    document.getElementById("editText").value =
+      entries[index].text || "";
+
+    editedPictures = [...(entries[index].pictures || [])];
+
+    showEditedPictures();
+
+    document.getElementById("editPopup").classList.add("show");
+    document.getElementById("editPickup").value =
+  entries[index].pickup || "";
+
+document.getElementById("editDestination").value =
+  entries[index].destination || "";
+
+document.getElementById("editWeather").value =
+  entries[index].weather || "Sunny";
+  }
+
+  function closeEdit() {
+    document.getElementById("editPopup").classList.remove("show");
+  }
+
+  function showEditedPictures() {
+    const preview = document.getElementById("editPicturePreview");
+    preview.innerHTML = "";
+
+    editedPictures.forEach(function (picture) {
+      const image = document.createElement("img");
+      image.src = picture;
+      image.alt = "Journal picture";
+      preview.appendChild(image);
+    });
+  }
+
+  function addEditedPictures(event) {
+    for (const file of event.target.files) {
+      const reader = new FileReader();
+
+      reader.onload = function () {
+        editedPictures.push(reader.result);
+        showEditedPictures();
+      };
+
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function saveEditedEntry() {
+    if (editingIndex === null) return;
+
+    entries[editingIndex].date =
+      document.getElementById("editDate").value;
+
+    entries[editingIndex].text =
+      document.getElementById("editText").value;
+
+    entries[editingIndex].pictures = editedPictures;
+
+    localStorage.setItem(
+      "journalEntries",
+      JSON.stringify(entries)
+    );
+
+    location.reload();
+    entries[editingIndex].pickup =
+  document.getElementById("editPickup").value;
+
+entries[editingIndex].destination =
+  document.getElementById("editDestination").value;
+
+entries[editingIndex].weather =
+  document.getElementById("editWeather").value;
+  }
+
+  function deleteEntry(index) {
+    const shouldDelete = confirm(
+      "Are you sure you want to delete the conversation?"
+    );
+
+    if (!shouldDelete) return;
+
+    entries.splice(index, 1);
+
+    localStorage.setItem(
+      "journalEntries",
+      JSON.stringify(entries)
+    );
+
+    location.reload();
+  }
+
+  // Close menus when clicking elsewhere.
+  document.addEventListener("click", function () {
+    document
+      .querySelectorAll(".entry-menu.show")
+      .forEach(function (menu) {
+        menu.classList.remove("show");
+      });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+:root {
+  --navy: #123458;
+  --teal: #4E8D9C;
+  --green: #85C79A;
+  --yellow: #EDF7BD;
+}
+@import url("https://fonts.googleapis.com/css2?family=Sue+Ellen+Francisco&display=swap");
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: Arial, sans-serif;
+}
+
+body.sunny {
+  background-image: url("../images/sunny.jpg");
+}
+
+body.rainy {
+  background-image: url("../images/rainy.jpg");
+}
+
+body.cloudy {
+  background-image: url("../images/cloudy.jpg");
+}
+.back-arrow {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  z-index: 10;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1;
+  text-decoration: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  opacity: 0.3;
+  transition: 0.2s;
+}
+
+.back-arrow:hover {
+  opacity: 0.5;
+  transform: translateX(-4px);
+}
+.journal {
+  position: fixed;
+  top: 28px;
+  left: 50%;
+  width: min(500px, 75%);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.speech-bubble {
+  position: relative;
+  display: inline-block;
+  padding: 18px 24px;
+  margin-bottom: 22px;
+  background: rgba(255, 250, 240, 0.92);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 45px;
+  border-top: 15px solid rgba(255, 250, 240, 0.92);
+  border-right: 15px solid transparent;
+}
+
+.typing-text {
+  margin: 0;
+  overflow: hidden;
+  color: var(--navy);
+  padding-right: 8px;
+  border-right: 2px solid var(--navy);
+  box-sizing: content-box;
+  white-space: nowrap;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: normal;
+  font-style: italic;
+  animation:
+    typing 3s steps(40),
+    cursor 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    max-width: 0;
+  }
+
+  to {
+    max-width: 40ch;
+  }
+}
+
+@keyframes cursor {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.reply-button {
+  padding: 10px 26px;
+  color: var(--navy);
+  background: rgba(255, 250, 240, 0.9);
+  border: 1px solid rgba(255, 250, 240, 0.6);
+  border-radius: 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.reply-button:hover {
+  background: #fffaf0;
+}
+
+.journal-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(7px);
+}
+
+.journal-popup.show {
+  display: flex;
+}
+
+.popup-content {
+  position: relative;
+  width: min(500px, 100%);
+  padding: 30px;
+  color: var(--green);
+  background: #fffaf0;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.popup-content h2 {
+  margin-top: 0;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.popup-content textarea {
+  width: 100%;
+  height: 160px;
+  padding: 15px;
+  color: var(--teal);
+  background: #fffdf7;
+  border: 1px solid #c8b7a6;
+  border-radius: 7px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: var(--navy);
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.upload-button,
+.save-button {
+  display: inline-block;
+  margin: 14px 8px 0 0;
+  padding: 10px 14px;
+  color: #fffaf0;
+  background: var(--teal);
+  border: none;
+  border-radius: 7px;
+  font-family: Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
+
+.upload-button input {
+  display: none;
+}
+
+.save-button {
+  background: var(--navy);
+}
+
+#selectedFiles {
+  margin-top: 15px;
+  font-size: 24px;
+  font-style: italic;
+}
+
+.journal {
+  position: fixed;
+  width: fit-content;
+  text-align: center;
+}
+
+/* Sunny page */
+.sunny .journal {
+  top: 250px;
+  left: 35%;
+  transform: translateX(-50%);
+}
+
+/* Rainy page */
+.rainy .journal {
+  top: 150px;
+  left: 40px;
+  transform: none;
+}
+
+/* Cloudy page */
+.cloudy .journal {
+  top: 250px;
+  left: 10%;
+  transform: none;
+}
+.journal-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(7px);
+}
+
+.journal-popup.show {
+  display: flex;
+}
+
+.popup-content {
+  position: relative;
+  width: min(500px, 100%);
+  max-height: 90vh;
+  padding: 30px;
+  overflow-y: auto;
+  color: #594a3d;
+  background: #fffaf0;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.popup-content h2 {
+  margin-top: 0;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.popup-content label {
+  display: block;
+  margin: 16px 0 7px;
+}
+
+.popup-content input[type="date"],
+.popup-content textarea {
+  width: 100%;
+  padding: 12px;
+  color: #594a3d;
+  background: #fffdf7;
+  border: 1px solid #c8b7a6;
+  border-radius: 7px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+}
+
+.popup-content textarea {
+  height: 150px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: #594a3d;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.upload-button,
+.done-button {
+  display: inline-block;
+  padding: 10px 16px;
+  color: #fffaf0;
+  background: #806b58;
+  border: none;
+  border-radius: 7px;
+  font-family: Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
+
+.upload-button input {
+  display: none;
+}
+
+.done-button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  background: #586b55;
+}
+
+.picture-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.picture-preview img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.entries-page {
+  min-height: 100vh;
+  padding: 70px 20px;
+  background: #eee6d8;
+}
+
+.entries-container {
+  width: min(750px, 100%);
+  margin: auto;
+  color: #594a3d;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.entries-container > h1 {
+  text-align: center;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.entry-card {
+  margin: 25px 0;
+  padding: 25px;
+  background: #fffaf0;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(89, 74, 61, 0.15);
+}
+
+.entry-card h2 {
+  font-size: 24px;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.entry-card p {
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.entry-pictures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.entry-pictures img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.entry-journey {
+  color: #806b58;
+  font-style: italic;
+  font-size: 24px;
+  border-bottom: 1px solid #ded2c5;
+  padding-bottom: 12px;
+}
+
+body,
+
+body * {
+  font-family: "Sue Ellen Francisco", cursive !important;
+}
+/* Date and writing labels */
+.popup-content label {
+  font-size: 24px !important;
+}
+
+/* Date input text */
+.popup-content input[type="date"] {
+  font-size: 20px !important;
+}
+
+/* Writing area text */
+.popup-content textarea {
+  font-size: 22px !important;
+}
+
+/* Add Pictures button */
+.upload-button {
+  font-size: 20px !important;
+}
+
+/* Save Entry button */
+.done-button {
+  font-size: 22px !important;
+}
+
+.upload-button {
+  color: white !important;
+  background: var(--teal) !important;
+}
+
+.done-button {
+  color: white !important;
+  background: var(--navy) !important;
+}
+
+.upload-button:hover {
+  background: var(--green) !important;
+}
+
+.done-button:hover {
+  background: var(--green) !important;
+}
+
+.entry-card {
+  position: relative;
+}
+
+.entry-menu-container {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.three-dots {
+  padding: 4px 10px;
+  color: #123458;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.entry-menu {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  z-index: 10;
+  display: none;
+  min-width: 115px;
+  overflow: hidden;
+  background: #EDF7BD;
+  border: 1px solid #85C79A;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(18, 52, 88, 0.2);
+}
+
+.entry-menu.show {
+  display: block;
+}
+
+.entry-menu button {
+  width: 100%;
+  padding: 10px 15px;
+  color: #123458;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.entry-menu button:hover {
+  background: #85C79A;
+}
+
+.entry-menu .delete-option:hover {
+  color: white;
+  background: #4E8D9C;
+}
+
+.popup-content input[type="text"],
+.popup-content input[type="date"],
+.popup-content select,
+.popup-content textarea {
+  color: #594a3d !important;
+  background: #fffdf7 !important;
+  border: 1px solid #c8b7a6 !important;
+  border-radius: 7px !important;
+   min-height: 20px;
+  padding: 5px 5px;
+}
+
+.popup-content input:focus,
+.popup-content select:focus,
+.popup-content textarea:focus {
+  border-color: #4E8D9C !important;
+  outline: none;
+}
+
+.clickable-picture {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.clickable-picture:hover {
+  transform: scale(1.03);
+}
+
+.picture-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 52, 88, 0.92);
+}
+
+.picture-lightbox.show {
+  display: flex;
+}
+
+.picture-lightbox img {
+  max-width: 80%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: #EDF7BD;
+  background: transparent;
+  border: none;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  color: #EDF7BD;
+  background: transparent;
+  border: none;
+  font-size: 65px;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.lightbox-previous {
+  left: 25px;
+}
+
+.lightbox-next {
+  right: 25px;
+}
+
+#lightboxCounter {
+  position: absolute;
+  bottom: 20px;
+  color: #EDF7BD;
+  font-size: 22px;
+}
+.lightbox-arrow,
+.lightbox-close,
+#lightboxCounter {
+  color: #EDF7BD !important;
+}
